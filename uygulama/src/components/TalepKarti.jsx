@@ -1,4 +1,4 @@
-export default function TalepKarti({ talep }) {
+export default function TalepKarti({ talep, onDurumDegistir }) {
   return (
     <article>
       <h3>{talep.camiAdi}</h3>
@@ -7,6 +7,12 @@ export default function TalepKarti({ talep }) {
       <p>Öncelik: <strong>{talep.oncelik}</strong></p>
       <p>Giriş tarihi: {talep.tarih}</p>
       {talep.aciklama?.trim() && <p>Açıklama: {talep.aciklama}</p>}
+      <p>Durum: {talep.durum}</p>
+      <button type="button" onClick={() => onDurumDegistir(talep.id)}>
+        {talep.durum === 'Bekliyor'
+          ? 'Tamamlandı olarak işaretle'
+          : 'Bekliyor olarak işaretle'}
+      </button>
     </article>
   )
 }

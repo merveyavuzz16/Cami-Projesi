@@ -16,12 +16,22 @@ export default function App() {
     ])
   }
 
+  function durumDegistir(id) {
+    setTalepler((onceki) =>
+      onceki.map((talep) => {
+        if (talep.id !== id) return talep
+        const durum = talep.durum === 'Bekliyor' ? 'Tamamlandı' : 'Bekliyor'
+        return { ...talep, durum }
+      }),
+    )
+  }
+
   return (
     <main>
       <Baslik />
       <OzetSayac talepler={talepler} />
       <TalepFormu onTalepEkle={talepEkle} />
-      <TalepListesi talepler={talepler} />
+      <TalepListesi talepler={talepler} onDurumDegistir={durumDegistir} />
     </main>
   )
 }
