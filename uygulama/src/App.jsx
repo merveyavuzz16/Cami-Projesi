@@ -9,11 +9,20 @@ import './App.css'
 export default function App() {
   const [talepler, setTalepler] = useState([])
 
+  function talepEkle(bilgiler) {
+    const tarih = new Date().toLocaleDateString('tr-TR')
+    setTalepler((onceki) => [
+      ...onceki,
+      { ...bilgiler, id: onceki.length + 1, tarih, durum: 'Bekliyor' },
+    ])
+  }
+
   return (
     <main>
       <Baslik />
       <OzetSayac talepler={talepler} />
-      <TalepFormu setTalepler={setTalepler} />
+      <p role="status">Kayıtlı talep: {talepler.length}</p>
+      <TalepFormu onTalepEkle={talepEkle} />
       <TalepListesi talepler={talepler} />
       <TalepKarti />
     </main>
