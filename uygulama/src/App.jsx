@@ -2,11 +2,17 @@ import { useState } from 'react'
 import Baslik from './components/Baslik.jsx'
 import OzetSayac from './components/OzetSayac.jsx'
 import TalepFormu from './components/TalepFormu.jsx'
+import TalepFiltresi from './components/TalepFiltresi.jsx'
 import TalepListesi from './components/TalepListesi.jsx'
 import './App.css'
 
 export default function App() {
   const [talepler, setTalepler] = useState([])
+  const [filtre, setFiltre] = useState('Tümü')
+
+  const filtrelenmisTalepler = filtre === 'Tümü'
+    ? talepler
+    : talepler.filter((talep) => talep.durum === filtre)
 
   function talepEkle(bilgiler) {
     const tarih = new Date().toLocaleDateString('tr-TR')
@@ -31,7 +37,8 @@ export default function App() {
       <Baslik />
       <OzetSayac talepler={talepler} />
       <TalepFormu onTalepEkle={talepEkle} />
-      <TalepListesi talepler={talepler} onDurumDegistir={durumDegistir} />
+      <TalepFiltresi secili={filtre} onSec={setFiltre} />
+      <TalepListesi talepler={filtrelenmisTalepler} onDurumDegistir={durumDegistir} />
     </main>
   )
 }

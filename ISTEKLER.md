@@ -38,5 +38,5 @@ Müftülük personeli olarak, eksik bilgiyle talep oluşturamamak istiyorum; bö
 - `TalepFormu`: yeni talep formu ve uyarılar
 - `TalepListesi`: taleplerin listesi
 - `TalepKarti`: tek bir talebin kartı ve durum düğmesi
-- `TalepFiltresi`: Tümü / Bekliyor / Tamamlandı süzgeci (Adım 4'te eklenir)
+- `TalepFiltresi`: Tümü / Bekliyor / Tamamlandı süzgeci
 - `App`: talepleri tutar, bileşenleri bir araya getirir
