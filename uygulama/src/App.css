@@ -123,7 +123,15 @@ article.tamamlandi {
 .oncelik-Normal { background: #dcf5e7; color: #13583c; }
 .oncelik-Düşük { background: #e1e5ea; color: #394451; }
 
-@media (max-width: 880px) {
+main :is(button, input, select, textarea):focus-visible {
+  outline: 3px solid #0056b3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+
+@media (width < 760px) {
+  main > h1 { font-size: 1.3rem; }
+
   main {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
