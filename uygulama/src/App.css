@@ -57,7 +57,14 @@ form br { display: none; }
 label { display: block; margin-bottom: 5px; font-size: .92rem; font-weight: 600; }
 small { display: block; margin-top: 6px; color: var(--muted); }
 form button { width: 100%; margin-top: 18px; }
-[role="alert"] { color: #a42319; font-weight: 600; }
+[role="alert"]:not(:empty) {
+  color: #98211c;
+  background: #fff1f0;
+  border-left: 4px solid #bc2626;
+  border-radius: 5px;
+  padding: 12px 14px;
+  font-weight: 600;
+}
 
 main > [role="group"] {
   grid-column: 2;
@@ -66,13 +73,14 @@ main > [role="group"] {
 }
 
 [aria-pressed] {
-  background: var(--green) !important;
+  background: white !important;
   border-color: var(--green) !important;
-  color: white !important;
+  color: var(--green) !important;
 }
 
 [aria-pressed="true"] {
-  background: #073d31 !important;
+  background: var(--green) !important;
+  color: white !important;
   text-decoration: underline 2px;
   text-underline-offset: 5px;
 }
@@ -94,6 +102,26 @@ article { margin-top: 18px; }
 article + article { padding-top: 20px; border-top: 1px solid var(--line); }
 article p { margin-top: 5px; }
 article button { margin-top: 14px; }
+
+article.tamamlandi {
+  background: #f3f4f6;
+  border: 0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.oncelik {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+
+.oncelik-Acil { background: white; color: #b42318; border-color: currentColor; }
+.oncelik-Normal { background: #dcf5e7; color: #13583c; }
+.oncelik-Düşük { background: #e1e5ea; color: #394451; }
 
 @media (max-width: 880px) {
   main {
